@@ -4,3 +4,14 @@
   fail_on_prepare_env_warning: true
   events:
   - type: WEBHOOK
+  actions:
+  - action: 'npm run '
+    type: VM_LINUX
+    loop:
+    - BUDDY_ACTION_ID
+    ignore_errors: true
+    commands: npm run
+    instance_type: GENERAL_MEDIUM
+    mount_paths:
+    - pipeline_path: /
+      vm_path: /buddy
